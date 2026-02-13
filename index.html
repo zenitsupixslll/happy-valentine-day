@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Oreo 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+    transition: 1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    color: white;
+}
+
+/* PAGE 1 BACKGROUND */
+.page1-bg {
+    background: linear-gradient(
+        rgba(0,0,0,0.4),
+        rgba(0,0,0,0.4)
+    ),
+    url("bg2.jpg") no-repeat center center;
+    background-size: cover;
+}
+
+/* PAGE 2 BACKGROUND */
+.page2-bg {
+    background: linear-gradient(
+        rgba(0,0,0,0.4),
+        rgba(0,0,0,0.4)
+    ),
+    url("bg.jpg") no-repeat center center;
+    background-size: cover;
+}
+
+/* Pages */
+.page {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#yesBtn {
+    background: white;
+    color: #ff1493;
+}
+
+#noBtn {
+    background: #ff1493;
+    color: white;
+    position: absolute;
+}
+
+/* Page 2 Content */
+.love-title {
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.9);
+}
+
+.photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-top: 15px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.9);
+    animation: float 3s ease-in-out infinite;
+}
+
+.love-paragraph {
+    font-size: 15px;
+    padding: 0 15px;
+    margin-top: 15px;
+    line-height: 1.6;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body class="page1-bg">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1 style="text-shadow:0 0 15px white;">
+        Oreo 🩷 Will You Be My Valentine? 💕
+    </h1>
+    <button id="yesBtn" onclick="goToLove()">Yes 🥺💘</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="love-title">💖 I LOVE YOU OREO 💖</div>
+
+    <img src="oreo.jpg" class="photo">
+
+    <div class="love-paragraph">
+        Oreo, you are the most beautiful part of my life.  
+        Every smile of yours makes my world brighter.  
+        i will love you alwaysss,anywhere,everywhere
+        I fall in love with you again and again.  
+        You are not just my Valentine…  
+        You are my happiness, my peace, my forever. 💖
+        Drink waterrrr ,Drink h2o,drink पानी,drink जल...
+    </div>
+
+    <h3 style="margin-top:15px; text-shadow:0 0 10px white;">
+        🧸 🍫 🌹 Forever & Always 💍
+    </h3>
+</div>
+
+<script>
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function goToLove() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    document.body.classList.remove("page1-bg");
+    document.body.classList.add("page2-bg");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
